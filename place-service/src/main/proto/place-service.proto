@@ -13,6 +13,9 @@ package billetterie.place;
 // avec retenue temporaire et streaming temps réel
 
 service PlaceService {
+
+  // Initialiser le stock d'un trajet (une seule fois)
+  rpc InitializeTrip(InitializeTripRequest) returns (GetAvailabilityResponse);
   
   // Obtenir les places disponibles pour un trajet
   rpc GetAvailability(GetAvailabilityRequest) returns (GetAvailabilityResponse);
@@ -45,6 +48,15 @@ message GetAvailabilityResponse {
   int32 places_disponibles = 3;        // Places actuellement disponibles
   int64 version = 4;                   // Version pour optimistic locking
   bool exists = 5;                     // True si le trajet existe
+}
+
+// =========================================
+// Messages - InitializeTrip
+// =========================================
+
+message InitializeTripRequest {
+  string trajet_id = 1;
+  int32 capacite_totale = 2;
 }
 
 // =========================================
@@ -105,7 +117,8 @@ message AvailabilityUpdate {
   string trajet_id = 1;
   int32 places_disponibles = 2;
   int64 timestamp_ms = 3;              // Timestamp du changement (epoch ms)
-  string event_type = 4;               // Type: "HOLD", "CONFIRM", "RELEASE", "HEARTBEAT"
+  string event_type = 4;               // Type: "SNAPSHOT", "HOLD", "CONFIRM", "RELEASE", "HEARTBEAT"
+  int64 version = 5;                   // Version de l'inventaire pour ignorer les événements obsolètes
 }
 
 // =========================================

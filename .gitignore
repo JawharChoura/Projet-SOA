@@ -110,3 +110,5 @@ generated-test-sources/
 # Application specific
 uploads/
 downloads/
+node_modules/ 
+target/ 

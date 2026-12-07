@@ -16,6 +16,15 @@
         <xs:restriction base="xs:dateTime"/>
     </xs:simpleType>
 
+    <xs:simpleType name="TypeVehicule">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="BUS"/>
+            <xs:enumeration value="TRAIN"/>
+            <xs:enumeration value="PLANE"/>
+            <xs:enumeration value="CAR"/>
+        </xs:restriction>
+    </xs:simpleType>
+
     <xs:simpleType name="StatutType">
         <xs:restriction base="xs:string">
             <xs:enumeration value="CONFIRMEE"/>
@@ -71,6 +80,7 @@
             </xs:element>
             <xs:element name="origine" type="xs:string"/>
             <xs:element name="destination" type="xs:string"/>
+            <xs:element name="typeVehicule" type="tns:TypeVehicule"/>
             <xs:element name="departAt" type="tns:DateTimeType">
                 <xs:annotation>
                     <xs:documentation>Date et heure de départ</xs:documentation>

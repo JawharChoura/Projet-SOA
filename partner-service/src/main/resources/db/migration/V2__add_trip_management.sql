@@ -1,0 +1,2 @@
+ALTER TABLE partner_trips
+    ADD COLUMN active BOOLEAN NOT NULL DEFAULT TRUE;
